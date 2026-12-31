@@ -173,21 +173,12 @@ reseal.addEventListener("click", () => {
   seal.focus({ preventScroll: true });
 });
 
-const barStops = $("[data-bar-stops]");
-for (const button of barStops.querySelectorAll("button")) {
-  button.addEventListener("click", () => {
-    setPressed(button, "[data-bar-stops] button");
-    for (const stop of document.querySelectorAll(".bar-stop")) {
-      stop.hidden = stop.id !== button.getAttribute("aria-controls");
-    }
-  });
+const recipeCard = $("#recipe-payoff");
+function showLinkedRecipe() {
+  if (location.hash === "#recipe-payoff") recipeCard.open = true;
 }
-barStops.querySelector("button").click();
-barStops.hidden = false;
-for (const button of document.querySelectorAll("[data-milk]")) {
-  button.addEventListener("click", () => {
-    setPressed(button, "[data-milk]");
-    const dairy = button.dataset.milk === "Classic";
-    $("[data-sample-status]").textContent = dairy ? "Classic pour selected · dairy milk + ice." : "Oat pour selected · oat milk + ice.";
-  });
+window.addEventListener("hashchange", showLinkedRecipe);
+showLinkedRecipe();
+for (const link of document.querySelectorAll('a[href="#recipe-payoff"]')) {
+  link.addEventListener("click", () => { recipeCard.open = true; });
 }

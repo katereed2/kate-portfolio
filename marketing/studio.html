@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mooda Matcha Creative Studio | Katherine Craig</title>
-<link rel="stylesheet" href="portfolio.css?v=studio-redesign-1"><link rel="stylesheet" href="studio.css?v=15">
-<script src="studio.js?v=13" defer></script>
+<link rel="stylesheet" href="portfolio.css?v=studio-redesign-1"><link rel="stylesheet" href="studio.css?v=16">
+<script src="studio.js?v=14" defer></script>
 <script src="portfolio.js?v=studio-pour-2" defer></script>
 </head>
 <body class="mooda-case">
@@ -48,26 +48,14 @@
     </div>
   </section>
   <section class="studio-section" id="idea" aria-labelledby="idea-title">
-    <p class="kicker">02 · Campaign direction</p><h2 id="idea-title">The First Pour</h2>
-    <p class="launch-intro">One iced matcha recipe, from the first scroll to the first sip.</p>
-    <nav class="campaign-trail" aria-label="First Pour campaign path">
-      <a href="#social-world"><span>01</span><strong>See it in the feed</strong></a>
-      <a href="#applications"><span>02</span><strong>Try it on campus</strong></a>
-      <a href="#recipe-payoff"><span>03</span><strong>Make it at home</strong></a>
-    </nav>
-    <div class="first-pour-recipe" id="recipe-payoff">
-      <article class="recipe-print">
-        <p class="kicker">Mooda recipe card</p>
-        <h3>Sift. Whisk. Pour.</h3>
-        <p class="recipe-ingredients">1 tsp matcha · a little warm water · milk · ice</p>
-        <ol><li>Sift the matcha into a bowl.</li><li>Add warm water and whisk until smooth.</li><li>Pour over milk and ice.</li></ol>
-      </article>
-      <div class="recipe-finish photo photo-2" role="img" aria-label="Finished iced matcha in a fluted glass"></div>
-    </div>
-  </section>
-  <section class="studio-section" id="social-world" aria-labelledby="channel-title">
-    <p class="kicker">03 · Social executions</p><h2 id="channel-title">Teach the recipe in the feed.</h2>
-    <p class="launch-intro">The fictional launch profile, <b>@moodamatcha.concept</b>, leads with the recipe. Instagram makes the recipe easy to save. TikTok uses a morning-routine hook. Pinterest sends people searching for iced matcha to the full recipe.</p>
+    <p class="kicker">02 · Campaign &amp; social</p><h2 id="idea-title">The First Pour</h2>
+    <p class="launch-intro">One iced matcha recipe, made to save on Instagram, discover on TikTok, or find on Pinterest.</p>
+    <details class="inline-recipe" id="recipe-payoff">
+      <summary>Get the iced matcha recipe</summary>
+      <p><strong>Ingredients</strong> 1 tsp matcha, a little warm water, milk, and ice.</p>
+      <ol><li>Sift the matcha into a bowl.</li><li>Add warm water and whisk until smooth.</li><li>Pour over milk and ice.</li></ol>
+    </details>
+    <div id="social-world">
     <div class="channel-tabs" role="group" aria-label="Choose a campaign format" hidden>
       <button type="button" aria-controls="instagram-format" aria-pressed="true">Instagram</button>
       <button type="button" aria-controls="tiktok-format" aria-pressed="false">TikTok</button>
@@ -99,7 +87,7 @@
       <article class="channel-piece" id="pinterest-format">
         <div class="channel-description"><h3>Pinterest</h3>
         <p>A 2:3 recipe pin titled for people searching for a first recipe.</p>
-        <a class="text-link channel-open" href="#recipe-payoff">Follow the pin to the recipe ↓</a>
+        <a class="text-link channel-open" href="#recipe-payoff">Get the recipe ↑</a>
         </div>
         <a class="channel-art pin-art editorial-pin" href="#recipe-payoff">
           <div class="photo photo-2" role="img" aria-label="Finished iced matcha latte"></div>
@@ -107,9 +95,10 @@
         </a>
       </article>
     </div>
+    </div>
   </section>
   <section class="studio-section" id="unboxing" aria-labelledby="kit-title">
-    <p class="kicker">04 · Proposed creator gifting</p><h2 id="kit-title">The First Pour Kit.</h2>
+    <p class="kicker">03 · Proposed creator gifting</p><h2 id="kit-title">The First Pour Kit.</h2>
     <p class="launch-intro">A first-pour mailer for creators who share their morning routines.</p>
     <div class="kit mailer-stage" data-mailer>
       <figure class="mailer-figure">
@@ -131,37 +120,19 @@
   </section>
   <section class="studio-section" id="applications" aria-labelledby="activation-title">
     <p class="kicker">Proposed campus activation</p><h2 id="activation-title">The First Pour Bar.</h2>
-    <figure class="bar-scene">
-      <img src="mooda-campus-bar.jpg" alt="Concept mockup of the First Pour Bar tasting counter with a mint tablecloth, sample cups, matcha tin, whisk, and takeaway cards" loading="lazy">
-      <figcaption>Concept mockup · A one-table campus tasting</figcaption>
-    </figure>
-    <div class="activation-grid">
-      <div class="bar-tour">
-        <p>A one-minute matcha tasting between classes at CU Boulder.</p>
-        <div class="channel-tabs" data-bar-stops role="group" aria-label="Explore the First Pour Bar" hidden>
-          <button type="button" aria-controls="bar-sample" aria-pressed="true">01 Taste</button>
-          <button type="button" aria-controls="bar-demo" aria-pressed="false">02 Watch</button>
-          <button type="button" aria-controls="bar-recipe" aria-pressed="false">03 Take home</button>
-        </div>
-        <div class="bar-stop" id="bar-sample">
-          <h3>Pick your pour.</h3>
-          <div class="bar-milks" role="group" aria-label="Choose a sample">
-            <button type="button" data-milk="Oat" aria-pressed="false">Oat</button>
-            <button type="button" data-milk="Classic" aria-pressed="false">Classic</button>
-          </div>
-          <p data-sample-status role="status">Oat milk or dairy milk, served over ice.</p>
-        </div>
-        <div class="bar-stop" id="bar-demo">
-          <h3>Watch the swirl.</h3><p>A host whisks while a second person serves samples.</p>
-          <div class="bar-demo-photo photo photo-0" role="img" aria-label="Matcha swirling as it pours over milk and ice"></div>
-        </div>
-        <div class="bar-stop" id="bar-recipe">
-          <h3>Take your sip home.</h3><p>A pocket card links to the recipe students just tasted.</p>
-          <a class="text-link channel-open" href="#recipe-payoff">Read the recipe card ↑</a>
-        </div>
-      </div>
-      <div class="activation-print">
-        <figure class="tasting-sign"><span>mooda.</span><strong>First Pour<br>Bar.</strong><span>Pick your milk. Take a sip.</span></figure>
+    <div class="campus-feature">
+      <figure class="bar-scene">
+        <img src="mooda-campus-bar.jpg" alt="Concept mockup of a campus matcha counter with samples, a bamboo whisk, and takeaway recipe cards" width="1440" height="960" loading="lazy">
+        <figcaption>Concept mockup · A one-table campus tasting</figcaption>
+      </figure>
+      <div>
+        <p>A quick matcha stop between classes at CU Boulder.</p>
+        <ol class="campus-flow">
+          <li><strong>Taste.</strong> Try a small iced matcha with oat or dairy milk.</li>
+          <li><strong>Watch.</strong> See a fresh bowl whisked and poured over ice.</li>
+          <li><strong>Take it home.</strong> Pick up a pocket recipe card.</li>
+        </ol>
+        <a class="text-link channel-open" href="#recipe-payoff">Read the recipe ↑</a>
       </div>
     </div>
   </section>

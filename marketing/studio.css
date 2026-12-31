@@ -524,3 +524,28 @@ button.channel-open { border: 0; padding: 0; background: transparent; font: inhe
 .bar-stop p { margin-bottom: .4rem; }
 .bar-demo-photo { width: min(100%, 175px); border-radius: .75rem; }
 .bar-tour > p { margin-top: 0; }
+
+.mooda-case .studio-section { padding-block: clamp(1.65rem, 3.8vw, 3.25rem); }
+.inline-recipe {
+  max-width: 40rem;
+  border-block: 1px solid var(--line);
+  margin: 1rem 0;
+  padding-inline: .75rem;
+}
+.inline-recipe summary { align-content: center; font-weight: 700; }
+.inline-recipe ol { padding-left: 1.25rem; }
+.mooda-case .format-picker .channel-piece:not([hidden]) { min-height: 0; }
+.campus-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-top: 1rem;
+}
+.campus-feature .bar-scene { margin: 0; }
+.campus-feature .bar-scene img { aspect-ratio: 3 / 2; }
+.campus-flow { padding-left: 1.2rem; }
+.campus-flow li + li { margin-top: .35rem; }
+@media (max-width: 660px) {
+  .campus-feature { grid-template-columns: minmax(0, 1fr); }
+}
