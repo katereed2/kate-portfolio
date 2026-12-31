@@ -974,3 +974,30 @@ p { margin: .68rem 0 1rem; }
 .app-badge.final-cut { color: #301c31; background: linear-gradient(145deg,#f9c57f,#f0acbd,#c0afe7); font-size: .92rem; }
 .app-badge.capcut { background: #ebe9e4; }
 .app-badge.ableton { background: #dce5ce; }
+
+.about-headshot {
+  position: relative;
+  width: min(100%, 340px);
+  justify-self: center;
+  margin: 0;
+}
+.about-headshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  clip-path: circle(48.5% at center);
+}
+.about-headshot span {
+  position: absolute;
+  line-height: 1;
+  color: var(--wine);
+  pointer-events: none;
+}
+.headshot-spark { top: 7%; right: 2%; font-size: clamp(1.4rem, 3vw, 2.15rem); }
+.headshot-star { top: 18%; right: 0; font-size: 1.15rem; }
+.headshot-heart { bottom: 9%; left: 0; font-size: 1.65rem; rotate: -16deg; }
+@media (max-width: 760px) {
+  .about-headshot { width: min(80%, 250px); }
+}
