@@ -595,3 +595,10 @@ button.channel-open { border: 0; padding: 0; background: transparent; font: inhe
     grid-template-columns: minmax(0, 1fr) minmax(0, 105px);
   }
 }
+
+.campus-feature { align-items: center; background: #e9eee2; border-radius: 1.1rem; padding: clamp(.75rem, 2vw, 1.25rem); }
+.campus-feature .bar-scene img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: .85rem; }
+.campus-feature > div { padding: .35rem clamp(.25rem, 2vw, 1rem); }
+.campus-feature > div > p { font: 650 clamp(1.25rem, 2.6vw, 1.7rem)/1.2 var(--serif); margin-top: 0; }
+.campus-flow { padding-left: 1.1rem; }
+.campus-flow li::marker { color: var(--forest); font-weight: 700; }
