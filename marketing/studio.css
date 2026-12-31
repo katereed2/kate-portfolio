@@ -549,3 +549,34 @@ button.channel-open { border: 0; padding: 0; background: transparent; font: inhe
 @media (max-width: 660px) {
   .campus-feature { grid-template-columns: minmax(0, 1fr); }
 }
+
+.first-pour-columns {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-top: 1.4rem;
+}
+.first-pour-columns .inline-recipe {
+  margin: 0;
+  padding: .55rem 1.15rem;
+  border: 0;
+  border-radius: 1rem;
+  background: #e7eddf;
+}
+.first-pour-columns .inline-recipe summary {
+  color: var(--tin-ink);
+  font: 650 clamp(1.45rem, 3vw, 2.15rem)/1.2 var(--serif);
+}
+.first-pour-social > h3 { margin: 0; }
+.mooda-case .first-pour-social .format-picker .channel-piece:not([hidden]) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: 1rem;
+  padding: clamp(.85rem, 2vw, 1.35rem);
+}
+@media (max-width: 760px) {
+  .first-pour-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 470px) {
+  .mooda-case .first-pour-social .format-picker .channel-piece:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
