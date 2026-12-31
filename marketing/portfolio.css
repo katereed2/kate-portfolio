@@ -822,3 +822,34 @@ p { margin: .68rem 0 1rem; }
 @media (prefers-reduced-motion: reduce) {
   .drawer-front.drawer-dragging, .desk-drawer[open] .drawer-front.drawer-dragging { transform: none; }
 }
+
+.work-edit-beats, .work-skills-grid {
+  display: grid;
+  gap: .8rem 1.35rem;
+}
+.work-edit-beats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 1.35rem 0 0;
+  list-style: none;
+}
+.work-edit-beats li, .work-skills-grid article {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+.work-edit-beats span { display: block; font-size: .9rem; color: var(--muted); }
+.fazit-result .fazit-number { margin: 0; line-height: 1.15; }
+.fazit-number strong { color: var(--wine); font: 700 clamp(2.4rem, 6vw, 4.5rem)/1 var(--serif); }
+.fazit-number span { display: block; margin-top: .25rem; font-size: .9rem; color: var(--muted); }
+.work .work-mooda { background: #ecf0e7; gap: clamp(1rem, 5vw, 4rem); }
+.work-mooda figure { margin: 0; }
+.work-mooda img { width: 100%; height: auto; border-radius: .9rem; }
+.work-mooda figcaption { margin-top: .4rem; font-size: .8rem; color: var(--muted); }
+.work-skills { padding-bottom: clamp(2rem, 6vw, 4rem); }
+.work-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1rem; }
+.work-skills-grid p { max-width: 45ch; }
+.work-tools { margin-top: 1.3rem; color: var(--muted); }
+.work-tools strong { margin-right: .4rem; color: var(--ink); }
+@media (max-width: 560px) {
+  .work-edit-beats, .work-skills-grid { grid-template-columns: minmax(0, 1fr); }
+}
