@@ -935,9 +935,7 @@ p { margin: .68rem 0 1rem; }
   .crisp-photo { width: min(100%, 420px); }
 }
 
-.skill-labels, .app-gallery { list-style: none; padding: 0; }
-.skill-labels { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 1.25rem; }
-.skill-labels li { background: #edf0e5; padding: .3rem .7rem; border-radius: 999px; font-size: .87rem; }
+.app-gallery { list-style: none; padding: 0; }
 .app-heading { font-size: clamp(1.45rem, 3vw, 2rem); }
 .app-gallery {
   display: grid;
