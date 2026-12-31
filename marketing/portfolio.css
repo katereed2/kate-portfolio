@@ -977,7 +977,7 @@ p { margin: .68rem 0 1rem; }
 
 .about-headshot {
   position: relative;
-  width: min(100%, 340px);
+  width: min(100%, 410px);
   justify-self: center;
   margin: 0;
 }
@@ -999,5 +999,5 @@ p { margin: .68rem 0 1rem; }
 .headshot-star { top: 18%; right: 0; font-size: 1.15rem; }
 .headshot-heart { bottom: 9%; left: 0; font-size: 1.65rem; rotate: -16deg; }
 @media (max-width: 760px) {
-  .about-headshot { width: min(80%, 250px); }
+  .about-headshot { width: min(88%, 300px); }
 }
