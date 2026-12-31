@@ -642,7 +642,6 @@ p { margin: .68rem 0 1rem; }
   border:0; border-radius:50% 45% 44% 44% / 42% 50% 40% 46%;
   background:#e0e8d3; padding:1rem; text-decoration:none; transition:transform .25s ease;
 }
-.quick-matcha .mooda-key:is(:hover,:focus-visible) { transform:rotate(-2deg) translateY(-3px); }
 .quick-matcha .mooda-key > span { font-size:.8rem; color:#394736; text-align:center; }
 .desk-controls button,.carousel-controls button { border-radius:999px; }
 .desk-papers { padding:.4rem .65rem .65rem .35rem; }
@@ -707,7 +706,6 @@ p { margin: .68rem 0 1rem; }
 .mooda-invitation {position:relative;isolation:isolate;min-height:205px;align-content:center;background:#dce9ce!important}
 .mooda-wordmark {font-family:"Arial Rounded MT Bold",Arial,sans-serif;font-weight:950;letter-spacing:-.095em}
 .quick-matcha .mooda-invitation > .mooda-seal {display:grid;place-items:center;position:absolute;z-index:1;right:10%;top:12%;width:74px;min-height:62px;padding:.25rem;border-radius:52% 46% 48% 50%;background:#edc3d7;color:#315e48;transform:rotate(11deg);font:italic .87rem/1 var(--serif)}
-.quick-matcha .mooda-invitation > .mooda-invite-label {font-weight:700;color:#315e48}
 .mooda-wordmark {display:block;width:fit-content;color:#315e48;font-size:clamp(2.15rem,5vw,4rem);line-height:1.12;margin:.1rem 0 .6rem}
 .mooda-brand-hero h1 {font-size:clamp(3.1rem,8vw,7rem);color:#2e503e}
 .mooda-brand-hero .mixer-art {background:radial-gradient(circle at center,#edc3d7 0 38%,transparent 39%),#dce9ce}
@@ -731,7 +729,6 @@ p { margin: .68rem 0 1rem; }
 @media(max-width:760px){
  .mooda-invitation {min-height:135px}
  .quick-matcha .mooda-invitation > .mooda-seal {width:50px;min-height:40px;right:-2%;top:3%;font-size:.65rem}
- .quick-matcha .mooda-invitation > .mooda-invite-label {display:block;font-size:.68rem}
  .mooda-origin {grid-template-columns:1fr}
 }
 
@@ -748,7 +745,6 @@ p { margin: .68rem 0 1rem; }
 .snapshot-tape {animation:tape-on .58s .12s cubic-bezier(.2,.75,.3,1) both}
 .snapshot-note {animation:note-on .56s .24s cubic-bezier(.2,.78,.27,1) both}
 .wiggle-arrow:is(:hover,:focus-visible) {animation:button-nudge .38s ease both}
-.quick-matcha .mooda-invitation:is(:hover,:focus-visible) .mooda-seal {animation:seal-hello .48s ease both}
 .arrives .lead-work h2,.arrives .quick-matcha-grid,.arrives .desk-drawer,.arrives .launch-board {animation:float-in .55s ease both}
 .drawer-decoration {position:absolute;pointer-events:none;z-index:1}
 .drawer-star {color:#8e4b5b;right:7%;top:1rem;font-size:2rem;transform:rotate(14deg)}
@@ -797,7 +793,6 @@ p { margin: .68rem 0 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .mooda-teaser-pack { transition: transform .25s ease; }
-  .mooda-invitation:is(:hover, :focus-visible) .mooda-teaser-pack { transform: translateY(-4px); }
 }
 
 .drawer-handle {
