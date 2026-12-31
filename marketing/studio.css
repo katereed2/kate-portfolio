@@ -552,31 +552,46 @@ button.channel-open { border: 0; padding: 0; background: transparent; font: inhe
 
 .first-pour-columns {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: clamp(1rem, 4vw, 3rem);
-  margin-top: 1.4rem;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-radius: 1rem;
+  background: #ecf0e7;
 }
 .first-pour-columns .inline-recipe {
   margin: 0;
-  padding: .55rem 1.15rem;
+  padding: .55rem 1.05rem;
   border: 0;
-  border-radius: 1rem;
-  background: #e7eddf;
+  border-radius: .85rem;
+  background: #f7f8f1;
 }
 .first-pour-columns .inline-recipe summary {
   color: var(--tin-ink);
   font: 650 clamp(1.45rem, 3vw, 2.15rem)/1.2 var(--serif);
 }
+.first-pour-social { min-width: 0; }
 .first-pour-social > h3 { margin: 0; }
+.first-pour-social .channel-tabs, .first-pour-social .channel-gallery { margin-top: .35rem; }
 .mooda-case .first-pour-social .format-picker .channel-piece:not([hidden]) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  gap: 1rem;
-  padding: clamp(.85rem, 2vw, 1.35rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 138px);
+  gap: .6rem;
+  padding: 0;
+  background: transparent;
 }
-@media (max-width: 760px) {
+.first-pour-social .channel-art { width: 100%; max-width: 138px; }
+.first-pour-social .channel-art strong { font-size: clamp(1rem, 2vw, 1.25rem); }
+.first-pour-social .channel-art span { font-size: .62rem; }
+.first-pour-social .social-signature { font-size: .85rem !important; }
+.first-pour-social .channel-description h3 { font-size: 1.2rem; }
+.first-pour-social .channel-description p { margin: .35rem 0; line-height: 1.45; }
+.first-pour-social .pin-type { padding: .4rem .55rem; gap: .15rem; }
+@media (max-width: 690px) {
   .first-pour-columns { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 470px) {
-  .mooda-case .first-pour-social .format-picker .channel-piece:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 390px) {
+  .mooda-case .first-pour-social .format-picker .channel-piece:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 105px);
+  }
 }
