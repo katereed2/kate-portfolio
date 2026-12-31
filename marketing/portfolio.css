@@ -915,3 +915,22 @@ p { margin: .68rem 0 1rem; }
   .work-edit-beats strong { display: inline; }
   .work-tools dl { grid-template-columns: minmax(0, 1fr); }
 }
+
+.work .case-crisp { background: #f8efd9; }
+.crisp-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.4rem);
+}
+.crisp-feature .case-copy { order: initial; }
+.crisp-photo { margin: 0; }
+.crisp-photo img { width: 100%; height: auto; border-radius: 1.15rem; }
+.crisp-photo figcaption { margin-top: .35rem; font-size: .78rem; color: var(--muted); }
+.crisp-feature .work-edit-beats { gap: .45rem; }
+.crisp-feature .work-edit-beats li { padding: .55rem .65rem; }
+.crisp-feature .work-edit-beats li::before { margin-bottom: .25rem; font-size: 1.4rem; }
+@media (max-width: 760px) {
+  .crisp-feature { grid-template-columns: minmax(0, 1fr); }
+  .crisp-photo { width: min(100%, 420px); }
+}
