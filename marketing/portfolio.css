@@ -934,3 +934,34 @@ p { margin: .68rem 0 1rem; }
   .crisp-feature { grid-template-columns: minmax(0, 1fr); }
   .crisp-photo { width: min(100%, 420px); }
 }
+
+.skill-labels, .app-gallery { list-style: none; padding: 0; }
+.skill-labels { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0 1.25rem; }
+.skill-labels li { background: #edf0e5; padding: .3rem .7rem; border-radius: 999px; font-size: .87rem; }
+.app-heading { font-size: clamp(1.45rem, 3vw, 2rem); }
+.app-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: .65rem .45rem;
+  margin-top: .75rem;
+}
+.app-gallery li { display: grid; justify-items: center; align-content: start; gap: .35rem; text-align: center; font-size: .78rem; }
+.app-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: .8rem;
+  background: #eee8e1;
+  color: #252020;
+  font: 700 1.3rem/1 var(--sans);
+}
+.app-badge img { width: 28px; height: 28px; }
+.app-badge.photoshop, .app-badge.lightroom { color: #91d9ff; background: #102b46; }
+.app-badge.illustrator { color: #ffad54; background: #3f220f; }
+.app-badge.indesign { color: #ff9ab2; background: #461629; }
+.app-badge.canva { background: #aeece5; }
+.app-badge.figma { background: #eadcf3; }
+.app-badge.final-cut { color: #301c31; background: linear-gradient(145deg,#f9c57f,#f0acbd,#c0afe7); font-size: .92rem; }
+.app-badge.capcut { background: #ebe9e4; }
+.app-badge.ableton { background: #dce5ce; }
