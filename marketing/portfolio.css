@@ -853,3 +853,26 @@ p { margin: .68rem 0 1rem; }
 @media (max-width: 560px) {
   .work-edit-beats, .work-skills-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.social .social-editorial-intro { padding-bottom: 1.25rem; }
+.social-editorial { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.paris-feature, .ugc-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  padding: clamp(1.2rem, 5vw, 3.5rem);
+  border-radius: 1.6rem;
+}
+.paris-feature { background: #f2e6e9; }
+.paris-feature figure { width: min(100%, 215px); margin: 0; justify-self: center; }
+.paris-feature img { display: block; width: 100%; height: auto; border-radius: .9rem; }
+.paris-feature figcaption { color: var(--muted); font-size: .8rem; margin-top: .45rem; }
+.paris-feature p, .ugc-feature p { max-width: 43ch; }
+.ugc-feature { margin-top: 1rem; background: #eeeae2; }
+.ugc-destinations { display: grid; justify-items: start; gap: .6rem; }
+.ugc-destinations .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+  .paris-feature, .ugc-feature { grid-template-columns: minmax(0, 1fr); }
+  .paris-feature figure { justify-self: start; width: min(100%, 185px); }
+}
