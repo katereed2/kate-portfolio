@@ -567,7 +567,8 @@ button.channel-open { border: 0; padding: 0; background: transparent; font: inhe
   border-radius: .85rem;
   background: #f7f8f1;
 }
-.first-pour-columns .inline-recipe summary {
+.first-pour-columns .inline-recipe h3 {
+  margin: .4rem 0 .65rem;
   color: var(--tin-ink);
   font: 650 clamp(1.45rem, 3vw, 2.15rem)/1.2 var(--serif);
 }

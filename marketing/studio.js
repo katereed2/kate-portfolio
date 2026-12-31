@@ -172,13 +172,3 @@ reseal.addEventListener("click", () => {
   kitNote.replaceChildren(...initialNote);
   seal.focus({ preventScroll: true });
 });
-
-const recipeCard = $("#recipe-payoff");
-function showLinkedRecipe() {
-  if (location.hash === "#recipe-payoff") recipeCard.open = true;
-}
-window.addEventListener("hashchange", showLinkedRecipe);
-showLinkedRecipe();
-for (const link of document.querySelectorAll('a[href="#recipe-payoff"]')) {
-  link.addEventListener("click", () => { recipeCard.open = true; });
-}
