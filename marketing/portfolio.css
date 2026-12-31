@@ -936,7 +936,18 @@ p { margin: .68rem 0 1rem; }
 }
 
 .app-gallery { list-style: none; padding: 0; }
-.app-heading { font-size: clamp(1.45rem, 3vw, 2rem); }
+.work-skills > h2 {
+  margin-bottom: .65rem;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.work-skills .app-heading {
+  margin: 0 0 .9rem;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+  color: var(--muted);
+}
 .app-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
