@@ -19,10 +19,28 @@ const pagination = $("#pagination");
 const dialog = $("#property-dialog");
 const perPage = 6;
 let page = 1;
+let savedOnly = false;
+const storageKey = "front-range-saved-homes";
+let saved = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  if (Array.isArray(stored)) saved = new Set(stored);
+} catch {
+  // The shortlist still works for the current session if storage is unavailable.
+}
 
 const money = (value) => new Intl.NumberFormat("en-US", { style:"currency", currency:"USD", maximumFractionDigits:0 }).format(value);
 const citySelect = $("#city");
 [...new Set(properties.map((property) => property.city))].sort().forEach((city) => citySelect.add(new Option(city, city)));
+
+const typeSelect = $("#home-type");
+[...new Set(properties.map((property) => property.type))].sort().forEach((type) => typeSelect.add(new Option(type, type)));
+
+function listingImage(property, className) {
+  const panel = (property.id - 1) % 6;
+  const position = `${panel % 3 * 50}% ${panel < 3 ? 0 : 100}%`;
+  return `<div class="${className}" style="--photo-position:${position}"><span>${property.type}</span></div>`;
+}
 
 function filteredProperties() {
   const query = $("#search").value.trim().toLowerCase();
@@ -33,7 +51,7 @@ function filteredProperties() {
   const sort = $("#sort").value;
   const results = properties.filter((property) => {
     const searchable = [property.address, property.city, property.neighborhood, property.type, ...property.features].join(" ").toLowerCase();
-    return (!query || searchable.includes(query)) && (!city || property.city === city) && property.price >= min && property.price <= max && property.beds >= beds;
+    return (!savedOnly || saved.has(property.id)) && (!typeSelect.value || property.type === typeSelect.value) && (!query || searchable.includes(query)) && (!city || property.city === city) && property.price >= min && property.price <= max && property.beds >= beds;
   });
   if (sort === "price-low") results.sort((a,b) => a.price - b.price);
   if (sort === "price-high") results.sort((a,b) => b.price - a.price);
@@ -45,32 +63,57 @@ function render() {
   const totalPages = Math.max(1, Math.ceil(results.length / perPage));
   if (page > totalPages) page = totalPages;
   $("#result-count").textContent = `${results.length} ${results.length === 1 ? "property" : "properties"}`;
+  $("#saved-toggle").textContent = `Saved homes (${saved.size})`;
   const visible = results.slice((page - 1) * perPage, page * perPage);
   grid.innerHTML = visible.length ? visible.map((property) => `
     <article class="listing-card">
-      <div class="listing-visual" style="--card-a:${property.colors[0]};--card-b:${property.colors[1]}"><span>${property.type.toUpperCase()}</span></div>
+      ${listingImage(property, "listing-visual")}
+      <button class="save-home" type="button" data-save="${property.id}" aria-label="Save ${property.address}" aria-pressed="${saved.has(property.id)}"><span aria-hidden="true">${saved.has(property.id) ? "♥" : "♡"}</span></button>
       <div class="listing-body">
         <p class="listing-price">${money(property.price)}</p>
         <p class="listing-address">${property.address}<br>${property.city} · ${property.neighborhood}</p>
         <div class="listing-facts"><span>${property.beds} beds</span><span>${property.baths} baths</span><span>${property.sqft.toLocaleString()} sq ft</span></div>
-        <button class="detail-button" type="button" data-property-id="${property.id}">View details</button>
+        <button class="detail-button" type="button" data-property-id="${property.id}" aria-label="View details for ${property.address}">View details</button>
       </div>
-    </article>`).join("") : `<div class="empty-state"><h3>No matching properties</h3><p>Try clearing a filter or searching for something broader.</p></div>`;
+    </article>`).join("") : `<div class="empty-state"><h3>${savedOnly ? "No saved homes match" : "No matching properties"}</h3><p>${savedOnly ? "Turn off Saved homes to browse all listings." : "Try clearing a filter or searching for something broader."}</p></div>`;
   pagination.innerHTML = totalPages > 1 ? Array.from({length:totalPages},(_,index) => `<button type="button" data-page="${index+1}" ${page === index+1 ? 'aria-current="page"' : ""} aria-label="Page ${index+1}">${index+1}</button>`).join("") : "";
 }
 
 function openProperty(id) {
   const property = properties.find((item) => item.id === id);
   $("#dialog-content").innerHTML = `
-    <div class="dialog-visual" style="--card-a:${property.colors[0]};--card-b:${property.colors[1]}"><span>FICTIONAL ${property.type.toUpperCase()}</span></div>
-    <div class="dialog-body"><p class="listing-price">${money(property.price)}</p><h2>${property.address}</h2><p class="listing-address">${property.city} · ${property.neighborhood}</p><div class="listing-facts"><span>${property.beds} beds</span><span>${property.baths} baths</span><span>${property.sqft.toLocaleString()} sq ft</span></div><p class="dialog-description">${property.description}</p><ul class="dialog-features">${property.features.map((feature) => `<li>${feature}</li>`).join("")}</ul></div>`;
+    ${listingImage(property, "dialog-visual")}
+    <div class="dialog-body"><p class="listing-price">${money(property.price)}</p><h2 id="property-title">${property.address}</h2><p class="listing-address">${property.city} · ${property.neighborhood}</p><div class="listing-facts"><span>${property.beds} beds</span><span>${property.baths} baths</span><span>${property.sqft.toLocaleString()} sq ft</span></div><p class="dialog-description">${property.description}</p><ul class="dialog-features">${property.features.map((feature) => `<li>${feature}</li>`).join("")}</ul></div>`;
   dialog.showModal();
 }
 
+$("#filters").addEventListener("submit", (event) => event.preventDefault());
+$("#saved-toggle").addEventListener("click", (event) => {
+  savedOnly = !savedOnly;
+  event.currentTarget.setAttribute("aria-pressed", String(savedOnly));
+  page = 1;
+  render();
+});
 $("#filters").addEventListener("input", () => { page = 1; render(); });
 $("#filters").addEventListener("reset", () => setTimeout(() => { page = 1; render(); }));
 $("#sort").addEventListener("change", () => { page = 1; render(); });
-grid.addEventListener("click", (event) => { const button = event.target.closest("[data-property-id]"); if (button) openProperty(Number(button.dataset.propertyId)); });
+grid.addEventListener("click", (event) => {
+  const detail = event.target.closest("[data-property-id]");
+  if (detail) openProperty(Number(detail.dataset.propertyId));
+
+  const save = event.target.closest("[data-save]");
+  if (!save) return;
+  const id = Number(save.dataset.save);
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...saved]));
+  } catch {
+    // Saving remains available until the page reloads.
+  }
+  render();
+  (grid.querySelector(`[data-save="${id}"]`) || $("#saved-toggle")).focus();
+});
 pagination.addEventListener("click", (event) => { const button = event.target.closest("[data-page]"); if (button) { page = Number(button.dataset.page); render(); $("#results").focus(); } });
 $(".dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });

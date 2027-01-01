@@ -1,233 +1,66 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kate Craig's creative technology, design, and computer science portfolio." />
-    <meta name="theme-color" content="#6d2d5b" />
-    <title>Kate Craig | Design + Technology</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260827-9" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="site-header">
-      <a class="logo" href="#home" aria-label="Kate Craig home">KC<span>.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#about" data-section="about">About</a>
-        <a href="#projects" data-section="projects">Work</a>
-        <a href="#contact" data-section="contact">Contact</a>
-        <a href="https://katherinecraig.my.canva.site/portfolio" target="_blank" rel="noreferrer" aria-label="View Kate Craig’s UGC portfolio, opens in a new tab">UGC portfolio ↗</a>
-      </nav>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design & Engineering Portfolio | Katherine Craig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="technical.css">
+<script src="technical.js" defer></script>
+</head>
+<body id='home'>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="mark" href="#home" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="#projects" aria-current="location">Work</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="assets/Kate-Craig-Resume.pdf" aria-label="Résumé (PDF)">Résumé</a>
+<a href="marketing/index.html" class="nav-marketing" aria-label="Marketing portfolio">Marketing</a>
+</nav></div></header>
 
-    <main id="main-content" tabindex="-1">
-      <section class="hero" id="home">
-        <p class="eyebrow">DESIGN + COMPUTER SCIENCE STUDENT</p>
-        <h1>Hi, I’m <em>Kate.</em><br />I design across pixels, print, and space.</h1>
-        <p class="hero-copy">I create thoughtful digital experiences, physical products, and visual identities.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">See my work <span>↓</span></a>
-          <a class="button button-text" href="assets/Kate-Craig-Resume.pdf" download="Kate-Craig-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a>
-        </div>
-      </section>
-
-      <section class="section about" id="about">
-        <p class="section-label">01 / ABOUT ME</p>
-        <div class="about-grid">
-          <h2>I learn by making.<br />I design <em>with purpose.</em></h2>
-          <div>
-            <p>I work where design and technology meet. My work spans web experiences, visual identities, digital content, and physical products.</p>
-            <p>I’m especially interested in turning complex ideas into useful, approachable experiences through a mix of creative exploration and technical problem-solving.</p>
-            <ul class="skills" aria-label="Skills">
-              <li>C++</li><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML / CSS</li><li>UX / UI Design</li><li>User Research</li><li>Branding</li><li>Video Production</li><li>Figma</li><li>Adobe Creative Suite</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section projects" id="projects">
-        <div class="section-heading">
-          <p class="section-label">02 / SELECTED WORK</p>
-          <p class="small-note">Design + technology work.</p>
-        </div>
-        <h2 class="sr-only">Selected projects</h2>
-        <div class="project-grid">
-          <article class="project-card featured project-with-image internship-card">
-            <div class="project-preview idx-preview" aria-hidden="true">
-              <span>SOFTWARE INTERNSHIP · FULL STACK</span>
-              <strong>PROPERTY<br /><em>SEARCH</em></strong>
-              <div class="idx-ui-canvas"><i></i><i></i><i></i><b></b><b></b></div>
-            </div>
-            <div class="project-content">
-              <div class="project-number">01</div>
-              <div>
-                <p class="project-type">SOFTWARE DEVELOPMENT · INTERNSHIP</p>
-                <h3>IDX Property Search</h3>
-                <p>A full-stack property-search project focused on building a React interface, REST API, and MySQL-backed search experience.</p>
-                <div class="tags"><span>React</span><span>Node / Express</span><span>MySQL</span></div>
-              </div>
-              <a class="project-link" href="idx.html" aria-label="Read the IDX Property Search case study">View case study <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="project-card featured project-with-image game-card">
-            <div class="project-preview lion-preview" aria-hidden="true">
-              <span>CSCI 1300 · C++ GAME DESIGN</span>
-              <strong>LION<br /><em>ADVENTURE</em></strong>
-              <div class="lion-path"><i></i><i></i><i></i><b>1</b><b>2</b><b>?</b></div>
-            </div>
-            <div class="project-content">
-              <div class="project-number">02</div>
-              <div>
-                <p class="project-type">C++ · OBJECT-ORIENTED PROGRAMMING</p>
-                <h3>Lion Adventure Game</h3>
-                <p>A two-player terminal game built around character selection, branching paths, randomized events, riddles, and turn-based strategy.</p>
-                <div class="tags"><span>C++</span><span>OOP</span><span>Game Systems</span></div>
-              </div>
-              <a class="project-link" href="csci1300.html" aria-label="Read the Lion Adventure Game case study">View case study <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="project-card featured project-with-image data-card">
-            <div class="project-preview dungeon-preview" aria-hidden="true">
-              <span>CSCI 2270 DATA STRUCTURES</span>
-              <strong>DUNGEON<br /><em>DATA</em></strong>
-              <div class="dungeon-hash">
-                <i><small>00</small><b></b></i>
-                <i class="active"><small>01</small><b></b><b></b></i>
-                <i><small>02</small><b></b></i>
-                <i><small>03</small></i>
-              </div>
-            </div>
-            <div class="project-content">
-              <div class="project-number">03</div>
-              <div>
-                <p class="project-type">C++ · DATA STRUCTURES</p>
-                <h3>Dungeon Crawler Data System</h3>
-                <p>A C++ dungeon-management program that connects a chained hash table, max-heap priority queues, and a weighted graph traversal.</p>
-                <div class="tags"><span>Hash Table</span><span>Priority Queue</span><span>Graphs</span></div>
-              </div>
-              <a class="project-link" href="data-structures.html" aria-label="Read the Dungeon Crawler Data System case study">View case study <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card lamp-card">
-            <img class="project-preview" src="assets/lamp-cover.png" alt="Technical perspective drawing of Lamp Model 1 with dimensions and component labels" />
-            <div class="project-content">
-              <div class="project-number">04</div>
-              <div>
-                <p class="project-type">PRODUCT DESIGN · FABRICATION</p>
-                <h3>Lamp Models</h3>
-                <p>Developed two laser-cut lamp models through material testing, technical drawings, and detailed connection studies.</p>
-                <div class="tags"><span>Laser Cutting</span><span>Material Exploration</span><span>Technical Drawing</span></div>
-              </div>
-              <a class="project-link" href="projects/lamp-models.pdf" target="_blank" rel="noreferrer" aria-label="View Lamp Models PDF, opens in a new tab">View project PDF <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card">
-            <img class="project-preview" src="assets/mooda-cover.png" alt="Mooda Good Energy Only product container in mint green and pink" />
-            <div class="project-content">
-              <div class="project-number">05</div>
-              <div>
-                <p class="project-type">BRAND IDENTITY · PACKAGING</p>
-                <h3>Mooda Brand Identity</h3>
-                <p>Created a wellness brand from the ground up, including its visual identity, color system, and packaging applications.</p>
-                <div class="tags"><span>Branding</span><span>Packaging</span></div>
-              </div>
-              <a class="project-link" href="projects/mooda-brand.pdf" target="_blank" rel="noreferrer" aria-label="View Mooda Brand Identity PDF, opens in a new tab">View project PDF <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card pavilion-card">
-            <div class="project-preview pavilion-preview" aria-hidden="true">
-              <span>DESIGN FOUNDATIONS</span>
-              <strong>CAMPUS<br />ARCHITECTURE</strong>
-              <i></i><i></i><i></i>
-            </div>
-            <div class="project-content">
-              <div class="project-number">06</div>
-              <div>
-                <p class="project-type">DESIGN FOUNDATIONS · 3D MODELING</p>
-                <h3>Campus Architecture Assignment</h3>
-                <p>Designed an accessible pavilion for an underused campus location, creating a welcoming community space through site analysis, inclusive circulation, and 3D modeling.</p>
-                <div class="tags"><span>Accessible Design</span><span>Spatial Design</span><span>3D Modeling</span></div>
-              </div>
-              <a class="project-link" href="projects/design-final.stl" download aria-label="Download the Campus Architecture Assignment STL file">Download 3D model <span aria-hidden="true">↓</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card">
-            <img class="project-preview" src="assets/furniture-cover.png" alt="Perspective rendering of the wooden slatted furniture design" />
-            <div class="project-content">
-              <div class="project-number">07</div>
-              <div>
-                <p class="project-type">PRODUCT DESIGN · TEAM PROJECT</p>
-                <h3>Furniture Project</h3>
-                <p>Designed and built a full-scale slatted furniture piece with a team, translating technical drawings into a functional prototype.</p>
-                <div class="tags"><span>Furniture Design</span><span>Physical Build</span><span>Collaboration</span></div>
-              </div>
-              <a class="project-link" href="projects/furniture-project.pdf" target="_blank" rel="noreferrer" aria-label="View Furniture Project PDF, opens in a new tab">View project PDF <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card">
-            <video class="project-preview project-video" controls preload="metadata" poster="assets/image-project-2.jpg" aria-label="Layered landscape and animal video composition">
-              <source src="assets/layered-video.m4v" type="video/mp4" />
-              Your browser does not support embedded video. <a href="assets/layered-video.m4v">Open the video file</a>.
-            </video>
-            <div class="project-content">
-              <div class="project-number">08</div>
-              <div>
-                <p class="project-type">MOVING IMAGE · COMPOSITING</p>
-                <h3>Layered Video Project</h3>
-                <p>Created a moving-image composition that combines landscape and animal imagery into a surreal layered sequence.</p>
-                <div class="tags"><span>Video</span><span>Image Composition</span><span>Motion</span></div>
-              </div>
-              <p class="project-note">Press play to view the full composition.</p>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card">
-            <img class="project-preview" src="assets/great-gatsby.jpg" alt="The Great Gatsby book cover featuring red, black, and white geometric forms" />
-            <div class="project-content">
-              <div class="project-number">09</div>
-              <div>
-                <p class="project-type">EDITORIAL DESIGN · TYPOGRAPHY</p>
-                <h3>The Great Gatsby</h3>
-                <p>Reimagined the novel’s cover through bold geometry, expressive typography, and a tightly controlled color palette.</p>
-                <div class="tags"><span>Editorial Design</span><span>Typography</span></div>
-              </div>
-              <a class="project-link" href="projects/great-gatsby.pdf" target="_blank" rel="noreferrer" aria-label="View The Great Gatsby PDF, opens in a new tab">View project PDF <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article class="project-card project-with-image compact-card">
-            <img class="project-preview" src="assets/colorado-symphony.jpg" alt="Orange Colorado Symphony Classics mailer with piano-key illustration" />
-            <div class="project-content">
-              <div class="project-number">10</div>
-              <div>
-                <p class="project-type">PRINT · INFORMATION DESIGN</p>
-                <h3>Colorado Symphony Classics</h3>
-                <p>Designed a concert-season mailer that combines an expressive piano-key motif with a clear, scannable schedule system.</p>
-                <div class="tags"><span>Print Design</span><span>Information Design</span></div>
-              </div>
-              <a class="project-link" href="projects/colorado-symphony.pdf" target="_blank" rel="noreferrer" aria-label="View Colorado Symphony Classics PDF, opens in a new tab">View project PDF <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <p class="section-label">03 / LET’S CONNECT</p>
-        <h2>Let’s build something<br /><em>thoughtful together.</em></h2>
-        <p class="contact-copy">I’m open to internships, collaborations, and opportunities across design and technology.</p>
-        <div class="contact-links">
-          <a class="email-link" href="mailto:kacr7975@colorado.edu">kacr7975@colorado.edu <span aria-hidden="true">↗</span></a>
-          <a class="email-link" href="https://katherinecraig.my.canva.site/portfolio" target="_blank" rel="noreferrer" aria-label="View Kate Craig’s UGC portfolio, opens in a new tab">UGC portfolio <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>© <span id="year"></span> Kate Craig</p>
-      <p>Designed & built with curiosity.</p>
-    </footer>
-    <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
-    <script src="script.js"></script>
-  </body>
-</html>
+<main id="main-content" tabindex="-1">
+<section class="hero"><div class="wrap hero-grid">
+<div><h1>Katherine<br>Craig<span class="accent">.</span></h1><p class="mono">Creative Technology &amp; Design · CU Boulder</p><p class="intro">I build full-stack web applications and C++ game systems.</p>
+<div class="actions"><a href="#projects" class="button primary">Explore projects ↓</a><a href="assets/Kate-Craig-Resume.pdf" class="button outline">View résumé ↗</a></div></div>
+<figure class="hero-visual hero-project"><img src="assets/lamp-cover.png" alt="Lamp model development from Katherine’s fabrication portfolio"><figcaption><span>From drawing to build</span><a href="projects/lamp-models.pdf">View lamp project (PDF) →</a></figcaption></figure>
+</div></section>
+<section class="work-band"><div class="work wrap" id="projects"><h2>Selected work</h2>
+<article class="feature">
+<div class="feature-copy"><p class="mono">React / Express / MySQL</p><h3><a href="idx.html">IDX Property Search</a></h3><p>I built React components for listing filters, pagination, and property details and worked with the Express API and MySQL database behind the search.</p><div class="actions"><a href="idx.html" class="button primary" aria-label="Read case study for IDX Property Search">Read case study →</a><a href="idx-demo.html" class="button outline">Live demo →</a></div></div>
+<div class="feature-media" data-switch>
+<div class="switch" role="group" aria-label="IDX project view" hidden><button type="button" aria-pressed="true" aria-controls="idx-preview" data-view="idx-preview">Project Preview</button><button type="button" aria-pressed="false" aria-controls="idx-system" data-view="idx-system">System Diagram</button></div>
+<div class="view" id="idx-preview"><img class="idx-shot" src="assets/idx-demo-preview.jpg" width="1180" height="470" alt="IDX demo showing fictional property listings and sorting controls"></div>
+<div class="view system" id="idx-system" hidden><ol class="flow" aria-label="Original application request path"><li><strong>React</strong><span>Sends filters and page selection</span></li><li><strong>Express</strong><span>Validates input and handles the search request</span></li><li><strong>MySQL</strong><span>Queries matching listings</span></li></ol><p>Matching listings return through Express to React. This is the original application’s architecture.</p></div>
+</div></article>
+<div class="project-grid">
+<article><p class="mono">C++ / Console game</p><h3><a href="csci1300.html">Lion Adventure Game</a></h3><p>Two players pick a lion and a path, then respond to tile events and riddles as they move across the board.</p><div class="branch" aria-label="Starting path choice"><strong>Choose a starting path</strong><div><span>Cub Training</span><span>Pride Lands</span></div><p>Starting benefits and advisor choices depend on the path.</p></div><div class="placeholder">Gameplay terminal capture · placeholder</div><a href="csci1300.html" class="project-link" aria-label="Read case study for Lion Adventure Game">Read case study →</a></article>
+<article><p class="mono">C++ / Data structures</p><h3><a href="data-structures.html">Dungeon Crawler Data System</a></h3><p>I connected enemy lookup, ranked inventory, and room traversal in one operation.</p><ol class="flow" aria-label="Dungeon traversal operation"><li><strong>Hash table</strong><span>Find the enemy by name</span></li><li><strong>Max-heap</strong><span>Read the strongest inventory item’s damage</span></li><li><strong>Weighted graph</strong><span>Use that damage as an edge weight when updating room distances</span></li></ol><a href="data-structures.html" class="project-link" aria-label="Read case study for Dungeon Crawler Data System">Read case study →</a></article>
+</div></div></section>
+<section class="light"><div class="wrap fabrication"><h2>Prototyping &amp; Fabrication</h2><div class="fab-grid">
+<a href="projects/lamp-models.pdf"><img loading="lazy" src="assets/lamp-cover.png" alt="Lamp model documentation"><h3>Lamp Models ↗</h3></a>
+<a href="projects/furniture-project.pdf"><img loading="lazy" src="assets/furniture-cover.png" alt="Furniture project documentation"><h3>Furniture ↗</h3></a>
+</div><h2 class="archive-title">Project archive</h2><ul class="archive">
+<li><a href="marketing/studio.html"><span class="archive-media"><img src="marketing/mooda-launch-front.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Mooda launch</strong><span>Case study ↗</span></span></a></li>
+<li><a href="projects/mooda-brand.pdf"><span class="archive-media"><img src="assets/mooda-brand.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Original Mooda brand deck</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/design-final.stl"><span class="archive-media"><span class="archive-model" aria-hidden="true"></span></span><span class="archive-label"><strong>3D design model</strong><span>STL ↗</span></span></a></li>
+<li><a href="assets/layered-video.m4v"><span class="archive-media"><video src="assets/layered-video.m4v#t=1" muted playsinline preload="metadata" aria-hidden="true"></video></span><span class="archive-label"><strong>Layered video</strong><span>Video ↗</span></span></a></li>
+<li><a href="projects/great-gatsby.pdf"><span class="archive-media"><img src="assets/great-gatsby.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>The Great Gatsby</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/colorado-symphony.pdf"><span class="archive-media"><img src="assets/colorado-symphony.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Colorado Symphony</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/bag-design.pdf"><span class="archive-media"><img src="assets/bag-design.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Bag Design</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/bubble-buggy.pdf"><span class="archive-media"><img src="assets/bubble-buggy.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Bubble Buggy</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/classic-mug.pdf"><span class="archive-media"><img src="assets/classic-mug.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Classic Mug</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/spatial-planning.pdf"><span class="archive-media"><img src="assets/spatial-planning.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Spatial Planning</strong><span>PDF ↗</span></span></a></li>
+<li><a href="projects/travel-photography-book.pdf"><span class="archive-media"><img src="assets/travel-photography-book.jpg" loading="lazy" alt=""></span><span class="archive-label"><strong>Travel Photography Book</strong><span>PDF ↗</span></span></a></li>
+</ul></div></section>
+<aside class="portfolio-band" aria-labelledby="marketing-heading"><div class="wrap">
+<div><h2 id="marketing-heading">Marketing portfolio</h2><p>Explore my brand campaigns, social content, and creative strategy.</p></div>
+<a href="marketing/index.html" class="button dark-button">Explore marketing work →</a>
+</div></aside>
+</main>
+<footer><div class="wrap foot"><a class="mark" href="index.html" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav aria-label="Other portfolios"><a href="marketing/index.html" class="">Marketing portfolio ↗</a><a href="https://katherinecraig.my.canva.site/portfolio" class="">UGC portfolio ↗</a></nav></div></footer>
+</body></html>

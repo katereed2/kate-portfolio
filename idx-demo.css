@@ -52,3 +52,53 @@ button,input,select { font:inherit; }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #e94f87; outline-offset:3px; }
 @media (max-width:900px) { .filter-panel{grid-template-columns:repeat(2,1fr);margin:-22px 20px 0}.search-field{grid-column:1/-1}.results-section{padding-left:20px;padding-right:20px}.listing-grid{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:600px) { .demo-header{grid-template-columns:1fr auto}.demo-header p{display:none}.demo-hero{padding-top:58px}.filter-panel{grid-template-columns:1fr}.search-field{grid-column:auto}.listing-grid{grid-template-columns:1fr}.results-heading{align-items:stretch;flex-direction:column}.results-heading label{min-width:0}.listing-visual{height:180px} }
+
+/* A light residential search experience, separate from the technical portfolio. */
+:root { color-scheme: light; }
+body { background: #f5f7f4; color: #142b24; font-family: "Space Grotesk", system-ui, sans-serif; }
+.demo-header { background: #12352b; color: #fff; }
+.demo-header a, .demo-header p, .demo-brand span { color: #fff; }
+.demo-hero {
+  color: white;
+  background: linear-gradient(90deg,#0e3028 0%,#173e33 64%,#225749 100%);
+  border-radius: 0;
+  text-align: left;
+}
+.demo-hero h1 { color: #fff; }
+.demo-hero h1 em { color: #c5e4cf; }
+.demo-hero p, .demo-hero .demo-eyebrow { color: #def1e4; }
+.filter-panel { grid-template-columns: minmax(10rem,1.5fr) repeat(5,minmax(0,1fr)) auto; }
+.filter-panel input, .filter-panel select, .results-heading select { min-height: 44px; }
+.results-heading { flex-wrap: wrap; }
+.results-heading > div { margin-right: auto; }
+.saved-toggle, .save-home {
+  cursor: pointer;
+  border: 1px solid #52786a;
+  background: #fff;
+  color: #173e33;
+  min-height: 44px;
+  padding: .45rem .75rem;
+  font: inherit;
+  font-weight: 700;
+  border-radius: .6rem;
+}
+.saved-toggle[aria-pressed="true"] { background: #173e33; color: #fff; }
+.listing-card { position: relative; }
+.listing-visual, .dialog-visual {
+  background: #dbe9dc url("assets/front-range-homes.jpg") var(--photo-position, center) / 300% 200% no-repeat;
+  aspect-ratio: 1.5;
+  height: auto;
+}
+.listing-visual span, .dialog-visual span { color: #142b24; background: #fff; }
+.save-home { position: absolute; inset: .7rem .7rem auto auto; width: 44px; padding: 0; font-size: 1.45rem; line-height: 1; }
+.detail-button { min-height: 44px; }
+.demo-note { max-width: 1180px; margin: 0 auto; padding: 0 1rem 2rem; color: #36564b; }
+:focus-visible { outline: 3px solid #245e48; outline-offset: 3px; }
+.demo-header :focus-visible { outline-color: #fff; }
+@media (max-width: 1050px) {
+  .filter-panel { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 580px) {
+  .filter-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .filter-panel .search-field { grid-column: 1 / -1; }
+}

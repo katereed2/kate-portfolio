@@ -1,83 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kate Craig's IDX Property Search software internship case study." />
-    <meta name="theme-color" content="#6d2d5b" />
-    <title>IDX Property Search | Kate Craig</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260827-4" />
-  </head>
-  <body class="case-idx">
-    <a class="skip-link" href="#case-content">Skip to case study</a>
-    <header class="case-study-header">
-      <div class="site-header">
-        <a class="logo" href="index.html" aria-label="Kate Craig home">KC<span>.</span></a>
-        <a class="back-link" href="index.html#projects">← Back to work</a>
-      </div>
-    </header>
-
-    <main id="case-content" tabindex="-1">
-      <section class="case-hero">
-        <p class="case-kicker">SOFTWARE DEVELOPMENT · INTERNSHIP</p>
-        <h1>IDX Property<br /><em>Search.</em></h1>
-        <p class="case-intro">A 12-week full-stack internship project centered on building a Zillow-style property-search experience and learning how a React frontend, Express API, and MySQL database work together.</p>
-        <div class="case-actions">
-          <a class="button button-primary" href="https://kate-idx-property-demo.katheriine-reed.chatgpt.site" target="_blank" rel="noreferrer">Try live demo <span>↗</span></a>
-          <a class="button button-text" href="https://github.com/katereed2/idx-property-search" target="_blank" rel="noreferrer">View code on GitHub ↗</a>
-        </div>
-        <p class="case-demo-note">The live demo runs my original React listings, filters, pagination, and property-detail code with a fictional browser-based dataset replacing the private database.</p>
-      </section>
-
-      <dl class="case-meta">
-        <div><dt>Project</dt><dd>Property-search application</dd></div>
-        <div><dt>Duration</dt><dd>12-week internship</dd></div>
-        <div><dt>Focus</dt><dd>Full-stack development</dd></div>
-        <div><dt>Stack</dt><dd>React, Express, MySQL</dd></div>
-      </dl>
-
-      <section class="case-section alt" id="my-work">
-        <div class="case-grid">
-          <div>
-            <p class="section-label">01 / THE PROJECT</p>
-            <h2>Learning the complete product flow.</h2>
-          </div>
-          <div class="case-body">
-            <p>The project was structured as a week-by-week software engineering experience. I worked through the path from setting up a local database to connecting it to a backend API and then displaying searchable property data in a frontend interface.</p>
-            <ul class="responsibility-list">
-              <li>Set up a MySQL property database in a Docker development environment.</li>
-              <li>Worked with REST API routes for listings, filters, property details, and open-house information.</li>
-              <li>Built React interface pieces for search results, filters, pagination, and property-detail views.</li>
-              <li>Practiced validation, error handling, testing, documentation, and Git-based development.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <div class="case-grid">
-          <div>
-            <p class="section-label">02 / ARCHITECTURE</p>
-            <h2>Three layers, one experience.</h2>
-          </div>
-          <div class="case-body">
-            <p>The frontend never connects directly to the database. React sends requests to the Express API, which validates the request, queries MySQL, and returns the property data needed by the interface.</p>
-            <div class="architecture" aria-label="React connects to Express API, which connects to MySQL">
-              <div>React<br />interface</div><span aria-hidden="true">→</span><div>Express<br />REST API</div><span aria-hidden="true">→</span><div>MySQL<br />database</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <div class="case-grid">
-          <div><p class="section-label">03 / CODE DETAIL</p><h2>Filters become a focused result set.</h2></div>
-          <div class="case-body">
-            <p>The demo keeps filtering and pagination in small functions. Search text and selected values narrow the dataset first, then the current page is sliced from those results.</p>
-            <div class="code-sample"><div class="code-sample-bar"><span>idx-demo.js</span><i>JAVASCRIPT</i></div><pre><code>const results = properties.filter((property) =&gt; {
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDX Property Search | Katherine Craig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="technical.css">
+<script src="technical.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#case-content">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="mark" href="index.html" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html#projects" aria-current="location">Work</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="assets/Kate-Craig-Resume.pdf" aria-label="Résumé (PDF)">Résumé</a>
+<a href="marketing/index.html" class="nav-marketing" aria-label="Marketing portfolio">Marketing</a>
+</nav></div></header>
+<main id="case-content" tabindex="-1"><section class="case-hero"><div class="wrap">
+<a href="index.html#projects" class="back">← Selected work</a><p class="mono">React / Express / MySQL / Docker</p><h1>IDX Property Search<span class="accent">.</span></h1><p class="intro">I worked on property search during my software development internship at IDX Exchange. I built React components for filtering, listing details, and pagination, worked with REST endpoints, and set up a local MySQL environment with Docker.</p>
+<div class="actions"><a href="idx-demo.html" class="button primary">Open live demo →</a><a href="#demo-code" class="button outline">View demo code ↓</a></div><div class="case-visual" id="my-work"><h2>Original application architecture</h2><ol class="flow" aria-label="Original application request path"><li><strong>React</strong><span>Sends filters and page selection</span></li><li><strong>Express</strong><span>Validates input and handles the search request</span></li><li><strong>MySQL</strong><span>Queries matching listings</span></li></ol><p>Results return through the API to the React interface.</p></div>
+</div></section><div class="light"><div class="wrap reading"><section><h2>Keep search logic in the API</h2><p>I worked on translating filter selections into API requests. The original application validated those inputs in Express, queried property records in MySQL, and displayed listings, empty results, or errors in React.</p></section><section><h2>The public demo</h2><p>The <a href="idx-demo.html">portfolio demo</a> uses fictional listings and filters them in the browser with JavaScript. The screenshot and code excerpt show the browser-based implementation.</p><figure class="case-shot"><img class="idx-shot" src="assets/idx-demo-preview.jpg" width="1180" height="470" alt="IDX demo showing fictional property listings and sorting controls"><figcaption>Local portfolio demo with fictional listings</figcaption></figure><figure class="code" id="demo-code"><figcaption>idx-demo.js · Browser-side filtering</figcaption><pre><code>const results = properties.filter((property) =&gt; {
   const searchable = [
     property.address,
     property.city,
@@ -94,27 +41,7 @@
 const visible = results.slice(
   (page - 1) * perPage,
   page * perPage
-);</code></pre></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <p class="section-label">04 / WHAT I PRACTICED</p>
-        <div class="learning-grid">
-          <article class="learning-card"><h3>Search and filtering</h3><p>Turning user-selected filters into validated API requests and database queries.</p></article>
-          <article class="learning-card"><h3>Pagination</h3><p>Loading manageable groups of listings while keeping navigation clear and responsive.</p></article>
-          <article class="learning-card"><h3>Database thinking</h3><p>Working with property and open-house records, indexes, and query performance.</p></article>
-          <article class="learning-card"><h3>Interface states</h3><p>Accounting for loading, empty results, API errors, and property-detail navigation.</p></article>
-          <article class="learning-card"><h3>Testing</h3><p>Practicing endpoint and component testing around important user flows.</p></article>
-          <article class="learning-card"><h3>Engineering workflow</h3><p>Organizing code, documenting decisions, and using branches and commits to manage progress.</p></article>
-        </div>
-      </section>
-
-      <section class="case-footer">
-        <h2>Try the portfolio demo.</h2>
-        <a class="button button-primary" href="https://kate-idx-property-demo.katheriine-reed.chatgpt.site" target="_blank" rel="noreferrer">Open live demo <span>↗</span></a>
-      </section>
-    </main>
-  </body>
-</html>
+);</code></pre></figure></section><section><h2>Testing</h2><p>I practiced endpoint and component testing around search and filtering. I also considered loading, empty results, and error states while working on the interface.</p></section><div class="return"><a href="index.html#projects" class="">← View all projects</a></div></div></div></main>
+<footer><div class="wrap foot"><a class="mark" href="index.html" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav aria-label="Other portfolios"><a href="marketing/index.html" class="">Marketing portfolio ↗</a><a href="https://katherinecraig.my.canva.site/portfolio" class="">UGC portfolio ↗</a></nav></div></footer>
+</body></html>

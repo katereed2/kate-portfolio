@@ -1,122 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kate Craig's CSCI 2270 data-structures case study." />
-    <meta name="theme-color" content="#6d2d5b" />
-    <title>Dungeon Crawler Data System | Kate Craig</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20260827-4" />
-  </head>
-  <body class="case-data">
-    <a class="skip-link" href="#case-content">Skip to case study</a>
-    <header class="case-study-header">
-      <div class="site-header">
-        <a class="logo" href="index.html" aria-label="Kate Craig home">KC<span>.</span></a>
-        <a class="back-link" href="index.html#projects">← Back to work</a>
-      </div>
-    </header>
-
-    <main id="case-content" tabindex="-1">
-      <section class="case-hero">
-        <p class="case-kicker">CSCI 2270 · DATA STRUCTURES</p>
-        <h1>Dungeon Crawler<br /><em>Data System.</em></h1>
-        <p class="case-intro">A C++ dungeon-management program that combines three custom data structures to organize character inventories, rank items by damage, and calculate a route through a weighted dungeon graph.</p>
-        <div class="data-system-map" aria-label="The system combines a hash table, max heap, and dungeon graph">
-          <span>HASH TABLE</span><i aria-hidden="true">→</i><span>MAX HEAP</span><i aria-hidden="true">→</i><span>GRAPH</span>
-        </div>
-        <div class="case-actions">
-          <a class="button button-primary" href="#system">Explore the system <span>↓</span></a>
-        </div>
-        <p class="case-demo-note">Created as the final project for CSCI 2270: Data Structures.</p>
-      </section>
-
-      <dl class="case-meta">
-        <div><dt>Project</dt><dd>Dungeon data system</dd></div>
-        <div><dt>Interface</dt><dd>Terminal menu</dd></div>
-        <div><dt>Focus</dt><dd>Data structures</dd></div>
-        <div><dt>Language</dt><dd>C++</dd></div>
-      </dl>
-
-      <section class="case-section alt" id="system">
-        <div class="case-grid">
-          <div>
-            <p class="section-label">01 / THE SYSTEM</p>
-            <h2>Building a dungeon from data.</h2>
-          </div>
-          <div class="case-body">
-            <p>The program treats each data structure as a specialized layer. Characters are located through a hash table, their inventories are ranked in priority queues, and those item values become weights in the dungeon graph.</p>
-            <ul class="responsibility-list">
-              <li>Implemented a hash table with separate chaining and collision tracking.</li>
-              <li>Built a max-heap priority queue that ranks each character's items by damage.</li>
-              <li>Represented dungeon rooms and enemy connections as an undirected graph.</li>
-              <li>Connected the structures through a menu-driven program and file-based datasets.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <div class="case-grid">
-          <div>
-            <p class="section-label">02 / ITEM MANAGEMENT</p>
-            <h2>Fast lookup meets ranked inventory.</h2>
-          </div>
-          <div class="case-body">
-            <p>Each hash-table node represents a character and contains that character's priority queue. Searching for a name finds the appropriate chain, while the max heap keeps the highest-damage item at its root.</p>
-            <div class="inventory-visual" role="img" aria-label="A character is located in a chained hash-table bucket that contains a max-heap inventory">
-              <div class="hash-buckets" aria-hidden="true">
-                <p>HASH TABLE</p>
-                <span><b>00</b><i>empty</i></span>
-                <span class="active"><b>01</b><i>Goblin → Orc</i></span>
-                <span><b>02</b><i>Wizard</i></span>
-                <span><b>03</b><i>empty</i></span>
-              </div>
-              <span class="inventory-arrow" aria-hidden="true">→</span>
-              <div class="heap-tree" aria-hidden="true">
-                <p>MAX-HEAP INVENTORY</p>
-                <span class="heap-root">92</span>
-                <span class="heap-left">61</span>
-                <span class="heap-right">48</span>
-                <i class="heap-line-left"></i><i class="heap-line-right"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section alt route-section">
-        <div class="case-grid">
-          <div>
-            <p class="section-label">03 / ROUTE LOGIC</p>
-            <h2>Inventory data changes the graph.</h2>
-          </div>
-          <div class="case-body">
-            <p>Dungeon rooms become vertices and enemies label the edges between them. The program looks up each enemy's strongest item and uses its damage as the edge weight during Dijkstra-style distance relaxation.</p>
-            <div class="dungeon-graph" role="img" aria-label="A weighted dungeon graph with rooms connected by enemy damage values">
-              <i class="graph-edge edge-one" aria-hidden="true"></i>
-              <i class="graph-edge edge-two" aria-hidden="true"></i>
-              <i class="graph-edge edge-three" aria-hidden="true"></i>
-              <i class="graph-edge edge-four" aria-hidden="true"></i>
-              <span class="graph-node node-gate">GATE<small>start</small></span>
-              <span class="graph-node node-hall">HALL<small>+24</small></span>
-              <span class="graph-node node-crypt">CRYPT<small>+48</small></span>
-              <span class="graph-node node-vault">VAULT<small>finish</small></span>
-              <b class="weight weight-one">24</b><b class="weight weight-two">61</b><b class="weight weight-three">48</b><b class="weight weight-four">92</b>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <div class="case-grid">
-          <div><p class="section-label">04 / CODE DETAIL</p><h2>New items rise to the right position.</h2></div>
-          <div class="case-body">
-            <p>After an item is added to the end of the array, it moves upward while its damage value is greater than its parent's. This preserves the max-heap invariant after every insertion.</p>
-            <div class="code-sample"><div class="code-sample-bar"><span>PriorityQueue.cpp</span><i>C++</i></div><pre><code>void PriorityQ::insertElement(ItemInfo item) {
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Crawler Data System | Katherine Craig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="technical.css">
+<script src="technical.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#case-content">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<a class="mark" href="index.html" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html#projects" aria-current="location">Work</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="assets/Kate-Craig-Resume.pdf" aria-label="Résumé (PDF)">Résumé</a>
+<a href="marketing/index.html" class="nav-marketing" aria-label="Marketing portfolio">Marketing</a>
+</nav></div></header>
+<main id="case-content" tabindex="-1"><section class="case-hero"><div class="wrap">
+<a href="index.html#projects" class="back">← Selected work</a><p class="mono">C++ / Hash table / Max-heap / Weighted graph</p><h1>Dungeon Crawler Data System<span class="accent">.</span></h1><p class="intro">I implemented custom data structures for enemy lookup, inventory ranking, and room traversal, then connected them in a dungeon system.</p>
+<div class="actions"><a href="#system" class="button primary">Trace a room traversal ↓</a></div><div class="case-visual" id="system"><h2>From enemy lookup to path cost</h2><ol class="flow" aria-label="Dungeon traversal operation"><li><strong>Hash table</strong><span>Find the enemy by name</span></li><li><strong>Max-heap</strong><span>Read the strongest inventory item’s damage</span></li><li><strong>Weighted graph</strong><span>Use that damage as an edge weight when updating room distances</span></li></ol></div>
+</div></section><div class="light"><div class="wrap reading"><section><h2>Use each structure for a different operation</h2><p>I stored characters in a chained hash table, ranked items by damage in a max-heap, and represented rooms as vertices in an undirected graph. Enemies label connections between rooms.</p></section><section><h2>Connect inventory to pathfinding</h2><p>During traversal, the system finds the enemy by name and reads the strongest item at the root of its inventory heap. The item’s damage supplies the edge weight. Dijkstra-style relaxation then compares the proposed route cost with the recorded distance.</p></section><section><h2>Keep the strongest item at the root</h2><p>When I insert an item, it moves toward the root while its damage exceeds its parent’s. This keeps the largest damage value available for traversal.</p><figure class="code"><figcaption>PriorityQueue.cpp · Heap insertion</figcaption><pre><code>void PriorityQ::insertElement(ItemInfo item) {
   if (currentSize == capacity) return;
 
   int size = currentSize;
@@ -129,27 +37,7 @@
     swap(&amp;heapArr[size], &amp;heapArr[parent(size)]);
     size = parent(size);
   }
-}</code></pre></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section">
-        <p class="section-label">05 / WHAT I PRACTICED</p>
-        <div class="learning-grid">
-          <article class="learning-card"><h3>Hashing</h3><p>Mapping character names to buckets, traversing linked chains, and measuring collisions.</p></article>
-          <article class="learning-card"><h3>Binary heaps</h3><p>Maintaining a max heap through insertion, bubbling, removal, and recursive heapification.</p></article>
-          <article class="learning-card"><h3>Graphs</h3><p>Building vertices and undirected edges from a file and storing adjacency relationships.</p></article>
-          <article class="learning-card"><h3>Pathfinding</h3><p>Updating weighted distances across unsolved vertices using Dijkstra-style relaxation.</p></article>
-          <article class="learning-card"><h3>Dynamic memory</h3><p>Managing arrays, linked nodes, pointers, graph vertices, and cleanup across custom classes.</p></article>
-          <article class="learning-card"><h3>System integration</h3><p>Connecting multiple custom structures through shared character, item, and enemy data.</p></article>
-        </div>
-      </section>
-
-      <section class="case-footer">
-        <h2>Back to selected work.</h2>
-        <a class="button button-primary" href="index.html#projects">View all projects <span>→</span></a>
-      </section>
-    </main>
-  </body>
-</html>
+}</code></pre></figure></section><div class="return"><a href="index.html#projects" class="">← View all projects</a></div></div></div></main>
+<footer><div class="wrap foot"><a class="mark" href="index.html" aria-label="Katherine Craig home">KC<span>.</span></a>
+<nav aria-label="Other portfolios"><a href="marketing/index.html" class="">Marketing portfolio ↗</a><a href="https://katherinecraig.my.canva.site/portfolio" class="">UGC portfolio ↗</a></nav></div></footer>
+</body></html>
