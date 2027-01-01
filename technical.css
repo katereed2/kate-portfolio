@@ -220,3 +220,16 @@ footer { border-top: 1px solid var(--line); }
 @media (max-width: 760px) {
   .idx-study, .walkthrough { grid-template-columns: 1fr; }
 }
+
+.contact-intro { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2rem; }
+.contact-portrait {
+  width: clamp(10rem, 28vw, 20rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+}
+@media (max-width: 540px) {
+  .contact-intro { grid-template-columns: 1fr; gap: 1.4rem; }
+  .contact-portrait { width: min(55vw, 14rem); }
+}
