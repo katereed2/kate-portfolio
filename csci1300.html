@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="technical.css">
+<link rel="stylesheet" href="technical.css?v=case-visuals-1">
 <script src="technical.js" defer></script>
 </head>
 <body>
@@ -23,7 +23,15 @@
 </nav></div></header>
 <main id="case-content" tabindex="-1"><section class="case-hero"><div class="wrap">
 <a href="index.html#projects" class="back">← Selected work</a><p class="mono">C++ / Terminal / File I/O</p><h1>Lion Adventure Game<span class="accent">.</span></h1><p class="intro">I built a two-player terminal board game with a turn loop, player attributes, branching paths, and randomized board events.</p>
-<div class="actions"><a href="#gameplay" class="button primary">See the starting choice ↓</a></div><div class="case-visual" id="gameplay"><div class="branch" aria-label="Starting path choice"><strong>Choose a starting path</strong><div><span>Cub Training</span><span>Pride Lands</span></div><p>Starting benefits and advisor choices depend on the path.</p></div><div class="placeholder">Gameplay terminal capture · placeholder</div></div>
+<div class="actions"><a href="#gameplay" class="button primary">See how a turn works ↓</a></div><section class="case-visual lion-study" id="gameplay" aria-labelledby="lion-flow-title">
+<h2 id="lion-flow-title">How a turn unfolds</h2>
+<p>A walkthrough of the game’s rules.</p>
+<ol class="walkthrough">
+<li><h3>Choose a lion</h3><p>Each player selects a different character.</p></li>
+<li><h3>Pick a starting path</h3><div class="path-options"><span>Cub Training</span><span>Pride Lands</span></div><p>Your choice changes starting benefits and advisor options.</p></li>
+<li><h3>Take a turn</h3><p>Check your progress, consult an advisor, or move. Landing on a tile can trigger an event or a riddle.</p></li>
+</ol>
+</section>
 </div></section><div class="light"><div class="wrap reading"><section><h2>A choice changes the starting state</h2><p>Each player selects a lion and chooses Cub Training or Pride Lands. The path changes the starting benefits and advisor choices. Each turn, the player can check progress, view character and position information, consult an advisor, or move. Movement can trigger a tile event or a riddle.</p></section><section><h2>Separate game state from content</h2><p>I represented the board and players with classes and loaded character, riddle, and event data from files. The game tracks each player’s position, stats, and turn as events change their progress.</p></section><section><h2>Handle full-line answers</h2><p>I normalized capitalization and spacing before checking riddle answers. I also handled invalid menu input and prevented both players from selecting the same lion.</p><figure class="code"><figcaption>main.cpp · Riddle input</figcaption><pre><code>bool askRiddleCorrectly(const vector&lt;Riddle&gt; riddles) {
   if (riddles.empty()) return false;
 

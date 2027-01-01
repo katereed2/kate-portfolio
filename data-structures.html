@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="technical.css">
+<link rel="stylesheet" href="technical.css?v=case-visuals-1">
 <script src="technical.js" defer></script>
 </head>
 <body>
@@ -23,7 +23,14 @@
 </nav></div></header>
 <main id="case-content" tabindex="-1"><section class="case-hero"><div class="wrap">
 <a href="index.html#projects" class="back">← Selected work</a><p class="mono">C++ / Hash table / Max-heap / Weighted graph</p><h1>Dungeon Crawler Data System<span class="accent">.</span></h1><p class="intro">I implemented custom data structures for enemy lookup, inventory ranking, and room traversal, then connected them in a dungeon system.</p>
-<div class="actions"><a href="#system" class="button primary">Trace a room traversal ↓</a></div><div class="case-visual" id="system"><h2>From enemy lookup to path cost</h2><ol class="flow" aria-label="Dungeon traversal operation"><li><strong>Hash table</strong><span>Find the enemy by name</span></li><li><strong>Max-heap</strong><span>Read the strongest inventory item’s damage</span></li><li><strong>Weighted graph</strong><span>Use that damage as an edge weight when updating room distances</span></li></ol></div>
+<div class="actions"><a href="#system" class="button primary">Trace a room traversal ↓</a></div><section class="case-visual dungeon-study" id="system" aria-labelledby="dungeon-flow-title">
+<h2 id="dungeon-flow-title">From enemy lookup to path cost</h2>
+<ol class="walkthrough">
+<li><span class="structure-visual">Name → bucket</span><h3>Find the enemy</h3><p>The hash table looks up the enemy on the connection between the rooms.</p></li>
+<li><span class="structure-visual">Inventory → max damage</span><h3>Read the strongest item</h3><p>The max-heap keeps the highest-damage item at the root.</p></li>
+<li><span class="structure-visual">Room A ↔ Room B</span><h3>Weigh the connection</h3><p>The item’s damage becomes the edge weight used to compare routes.</p></li>
+</ol>
+</section>
 </div></section><div class="light"><div class="wrap reading"><section><h2>Use each structure for a different operation</h2><p>I stored characters in a chained hash table, ranked items by damage in a max-heap, and represented rooms as vertices in an undirected graph. Enemies label connections between rooms.</p></section><section><h2>Connect inventory to pathfinding</h2><p>During traversal, the system finds the enemy by name and reads the strongest item at the root of its inventory heap. The item’s damage supplies the edge weight. Dijkstra-style relaxation then compares the proposed route cost with the recorded distance.</p></section><section><h2>Keep the strongest item at the root</h2><p>When I insert an item, it moves toward the root while its damage exceeds its parent’s. This keeps the largest damage value available for traversal.</p><figure class="code"><figcaption>PriorityQueue.cpp · Heap insertion</figcaption><pre><code>void PriorityQ::insertElement(ItemInfo item) {
   if (currentSize == capacity) return;
 
